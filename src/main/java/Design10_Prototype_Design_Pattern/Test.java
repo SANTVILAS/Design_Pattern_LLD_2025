@@ -52,6 +52,7 @@ class RobotEnemy implements Ememy{
     }
 }
 
+
 public class Test {
     public static void main(String[] args) {
         // Original Object
