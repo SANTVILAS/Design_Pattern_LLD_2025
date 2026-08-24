@@ -73,10 +73,65 @@ class SugarDecorator extends CoffeeDecorator {
     }
 }
 
+
+class WhippedCreamDecorator extends CoffeeDecorator {
+
+    public WhippedCreamDecorator(Coffee coffee) {
+        super(coffee);
+    }
+
+    @Override
+    public String getDescription() {
+        return coffee.getDescription() + " + Whipped Cream";
+    }
+
+    @Override
+    public int getCost() {
+        return coffee.getCost() + 30;
+    }
+}
+
+
 public class Test {
 
-    public static void main(String[] args) {
 
+
+
+        public static void main(String[] args) {
+
+            // Simple Coffee
+            Coffee coffee = new SimpleCoffee();
+
+            System.out.println(coffee.getDescription());
+            System.out.println("Cost = ₹" + coffee.getCost());
+
+            System.out.println("--------------------------");
+
+            // Coffee + Milk
+            coffee = new MilkDecorator(coffee);
+
+            System.out.println(coffee.getDescription());
+            System.out.println("Cost = ₹" + coffee.getCost());
+
+            System.out.println("--------------------------");
+
+            // Coffee + Milk + Sugar
+            coffee = new SugarDecorator(coffee);
+
+            System.out.println(coffee.getDescription());
+            System.out.println("Cost = ₹" + coffee.getCost());
+
+            System.out.println("--------------------------");
+
+            // Coffee + Milk + Sugar + Whipped Cream
+            coffee = new WhippedCreamDecorator(coffee);
+
+            System.out.println(coffee.getDescription());
+            System.out.println("Cost = ₹" + coffee.getCost());
+        }
+
+
+/*
         Coffee coffee = new SimpleCoffee();
 
         // Add Milk
@@ -87,6 +142,6 @@ public class Test {
 
         System.out.println(coffee.getDescription());
 
-        System.out.println(coffee.getCost());
-    }
+        System.out.println(coffee.getCost());*/
+
 }
