@@ -7,6 +7,7 @@ package Design_08_Stock_Price_Notification_Using_Observer;
 import java.util.ArrayList;
 import java.util.List;
 
+
 interface StockObserver{
     void update(String stockSymbol, double price);
 }
